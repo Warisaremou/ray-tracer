@@ -5,6 +5,8 @@
 #include <lodepng.h>
 #include <stdexcept>
 
+std::string PngSaver::extension() const { return ".png"; }
+
 void PngSaver::save(Image& image, const std::string& path)
 {
     unsigned int error =

@@ -24,7 +24,6 @@ has a folder of the same name.
 | `src/geometry/` | Things that exist in the 3D scene and are intersected | `Ray`, `Hit`, `Shape`, `Sphere`, `Plane` |
 | `src/colour/` | Colour values | `Colour` |
 | `src/render/` | What turns a scene into pixels | `Camera`, `Image` |
-| `src/light/` | Light sources in the scene | `Light` |
 | `src/material/` | How a surface is shaded | `Material`, `FlatShader`, `LambertShader` |
 | `src/scene/` | The world a ray travels through: its shapes and the sun | `Scene` |
 | `src/io/` | Reading and writing files | `ImageSaver`, `PngSaver`, `JpegSaver` |
@@ -37,17 +36,23 @@ Current layout:
 ```
 src/
 ├── main.cpp
-├── math/      (vector.h, vector.cpp)
-├── geometry/  (ray.*, sphere.*)
+├── math/      (vector.*)
+├── geometry/  (ray.*, hit.h, shape.h, sphere.*, plane.*, triangle.*)
 ├── colour/    (colour.*)
-└── render/    (camera.*)
+├── material/  (material.h, flat_shader.*, lambert_shader.*)
+├── scene/     (scene.*)
+├── render/    (camera.*, trace.*, image.*)
+└── io/        (image_saver.h, png_saver.*, jpeg_saver.*, rgb_bytes.*)
 tests/
 ├── test_main.cpp
 ├── test_helpers.h, test_helpers.cpp   (shared by every test)
 ├── math/      (test_vector.cpp)
-├── geometry/  (test_sphere.cpp)
+├── geometry/  (test_ray.cpp, test_sphere.cpp, test_plane.cpp, test_triangle.cpp)
 ├── colour/    (test_colour.cpp)
-└── render/    (test_camera.cpp)
+├── material/  (test_flat_shader.cpp, test_lambert_shader.cpp)
+├── scene/     (test_scene.cpp)
+├── render/    (test_camera.cpp, test_trace.cpp, test_image.cpp)
+└── io/        (test_rgb_bytes.cpp, test_jpeg_saver.cpp)
 ```
 
 Helpers shared by tests, such as the vector comparison, live in

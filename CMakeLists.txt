@@ -16,7 +16,6 @@ add_library(raytracer_core STATIC
             src/geometry/sphere.cpp
             src/geometry/triangle.cpp
             src/colour/colour.cpp
-            src/light/light.cpp
             src/material/flat_shader.cpp
             src/material/lambert_shader.cpp
             src/scene/scene.cpp
@@ -78,11 +77,11 @@ add_executable(tests
                tests/geometry/test_sphere.cpp
                tests/geometry/test_triangle.cpp
                tests/colour/test_colour.cpp
-               tests/light/test_light.cpp
                tests/material/test_flat_shader.cpp
                tests/material/test_lambert_shader.cpp
                tests/scene/test_scene.cpp
                tests/io/test_jpeg_saver.cpp
+               tests/io/test_png_saver.cpp
                tests/io/test_rgb_bytes.cpp
                tests/render/test_camera.cpp
                tests/render/test_trace.cpp

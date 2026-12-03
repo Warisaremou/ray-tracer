@@ -68,3 +68,10 @@ TEST_CASE("Jpeg saver accepts the qualities 1 and 100", "[io]")
     REQUIRE_NOTHROW(JpegSaver(1));
     REQUIRE_NOTHROW(JpegSaver(100));
 }
+
+TEST_CASE("Jpeg saver gives the extension of JPEG files", "[io]")
+{
+    JpegSaver saver(90);
+
+    REQUIRE(saver.extension() == ".jpg");
+}

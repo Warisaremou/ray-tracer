@@ -20,6 +20,8 @@ JpegSaver::JpegSaver(int quality) : _quality(quality)
     }
 }
 
+std::string JpegSaver::extension() const { return ".jpg"; }
+
 void JpegSaver::save(Image& image, const std::string& path)
 {
     int written = stbi_write_jpg(path.c_str(), static_cast<int>(image.width()),

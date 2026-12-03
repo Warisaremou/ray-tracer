@@ -10,5 +10,7 @@ class JpegSaver : public ImageSaver
   public:
     explicit JpegSaver(int quality);
 
+    std::string extension() const override;
+
     void save(Image& image, const std::string& path) override;
 };

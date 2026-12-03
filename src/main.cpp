@@ -8,6 +8,7 @@
 #include "render/camera.h"
 #include "scene/scene.h"
 
+#include <filesystem>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -16,7 +17,7 @@ int main()
 {
     const unsigned int imageWidth = 512;
     const unsigned int imageHeight = 512;
-    const std::string outputPath = "image.jpg";
+    const std::filesystem::path outputFolder = "output";
 
     Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 2.0);
     // The sun shines from above, from the left and from behind the camera.
@@ -33,6 +34,9 @@ int main()
     Image image = camera.render(scene, imageWidth, imageHeight);
 
     JpegSaver saver(90);
+    const std::string outputPath = (outputFolder / ("image" + saver.extension())).string();
+
+    std::filesystem::create_directories(outputFolder);
     saver.save(image, outputPath);
 
     std::cout << "Saved " << outputPath << "\n";

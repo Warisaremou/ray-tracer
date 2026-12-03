@@ -6,6 +6,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 
 namespace
 {
@@ -64,4 +65,14 @@ TEST_CASE("Plane is missed by a ray going away from it", "[plane]")
 
     // t = -8 / 4 = -2, so the floor is behind the ray.
     REQUIRE_FALSE(floor.hit(ray).has_value());
+}
+
+TEST_CASE("Plane refuses a missing material", "[plane]")
+{
+    REQUIRE_THROWS_AS(Plane(Vector(0, 0, 0), Vector(0, 1, 0), nullptr), std::invalid_argument);
+}
+
+TEST_CASE("Plane refuses a zero normal", "[plane]")
+{
+    REQUIRE_THROWS_AS(Plane(Vector(0, 0, 0), Vector(0, 0, 0), greenMaterial()), std::domain_error);
 }

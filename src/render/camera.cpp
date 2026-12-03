@@ -7,8 +7,6 @@ Camera::Camera(const Vector& eye, const Vector& screenCentre, double screenWidth
 {
 }
 
-Ray Camera::rayThroughCentre() const { return Ray(_eye, _screenCentre - _eye); }
-
 Ray Camera::rayThroughPixel(unsigned int column, unsigned int row, unsigned int imageWidth,
                             unsigned int imageHeight) const
 {
