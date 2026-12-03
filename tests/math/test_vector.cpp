@@ -125,3 +125,38 @@ TEST_CASE("Vector normalised throws on the zero vector", "[vector]")
 
     REQUIRE_THROWS_AS(zero.normalised(), std::domain_error);
 }
+
+// Cross product
+
+TEST_CASE("Vector cross product of the x and y axes is the z axis", "[vector]")
+{
+    Vector x(1, 0, 0);
+    Vector y(0, 1, 0);
+
+    REQUIRE_THAT(x.cross(y), ApproxEquals(Vector(0, 0, 1)));
+}
+
+TEST_CASE("Vector cross product changes sign when the order changes", "[vector]")
+{
+    Vector x(1, 0, 0);
+    Vector y(0, 1, 0);
+
+    REQUIRE_THAT(y.cross(x), ApproxEquals(Vector(0, 0, -1)));
+}
+
+TEST_CASE("Vector cross product with general components", "[vector]")
+{
+    Vector a(1, 2, 3);
+    Vector b(4, 5, 6);
+
+    // (2*6 - 3*5, 3*4 - 1*6, 1*5 - 2*4)
+    REQUIRE_THAT(a.cross(b), ApproxEquals(Vector(-3, 6, -3)));
+}
+
+TEST_CASE("Vector cross product of parallel vectors is the zero vector", "[vector]")
+{
+    Vector a(1, 2, 3);
+    Vector b(2, 4, 6);
+
+    REQUIRE_THAT(a.cross(b), ApproxEquals(Vector(0, 0, 0)));
+}

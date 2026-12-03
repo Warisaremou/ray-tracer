@@ -1,6 +1,7 @@
 #include "colour/colour.h"
 #include "geometry/plane.h"
 #include "geometry/sphere.h"
+#include "geometry/triangle.h"
 #include "io/png_saver.h"
 #include "material/lambert_shader.h"
 #include "math/vector.h"
@@ -24,6 +25,10 @@ int main()
         Vector(0, 0, 9), 3.0, std::make_shared<LambertShader>(Colour(0.0, 0.0, 0.5))));
     scene.add(std::make_unique<Plane>(
         Vector(0, -5, 0), Vector(0, 1, 0), std::make_shared<LambertShader>(Colour(0.8, 0.8, 0.8))));
+
+    scene.add(std::make_unique<Triangle>(
+        Vector(3, -2, 6), Vector(4.5, 2, 6), Vector(6, -2, 6),
+        std::make_shared<LambertShader>(Colour(0.1, 0.7, 0.2))));
 
     Image image = camera.render(scene, imageWidth, imageHeight);
 

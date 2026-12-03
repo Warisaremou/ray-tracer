@@ -20,6 +20,7 @@ class Vector
     double length() const;
     Vector normalised() const;
     double dot(const Vector& other) const;
+    Vector cross(const Vector& other) const;
 };
 
 Vector operator*(double t, const Vector& v);
