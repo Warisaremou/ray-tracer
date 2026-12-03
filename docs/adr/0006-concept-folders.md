@@ -21,13 +21,13 @@ has a folder of the same name.
 | Folder | What belongs there | Classes today |
 |---|---|---|
 | `src/math/` | General maths that knows nothing about rendering | `Vector` |
-| `src/geometry/` | Things that exist in the 3D scene and are intersected | `Ray`, `Sphere` |
+| `src/geometry/` | Things that exist in the 3D scene and are intersected | `Ray`, `Hit`, `Shape`, `Sphere`, `Plane` |
 | `src/colour/` | Colour values | `Colour` |
 | `src/render/` | What turns a scene into pixels | `Camera`, `Image` |
 | `src/light/` | Light sources in the scene | `Light` |
 | `src/material/` | How a surface is shaded | `Material`, `FlatShader`, `LambertShader` |
 | `src/scene/` | The world a ray travels through: its shapes and the sun | `Scene` |
-| `src/io/` | Reading and writing files | `ImageSaver`, `PngSaver` |
+| `src/io/` | Reading and writing files | `ImageSaver`, `PngSaver`, `JpegSaver` |
 
 Includes start from `src/`, as in ADR 0005: `#include "geometry/ray.h"`.
 Tests follow the concept folder: `tests/geometry/test_sphere.cpp`.

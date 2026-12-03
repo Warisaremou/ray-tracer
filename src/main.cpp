@@ -2,7 +2,7 @@
 #include "geometry/plane.h"
 #include "geometry/sphere.h"
 #include "geometry/triangle.h"
-#include "io/png_saver.h"
+#include "io/jpeg_saver.h"
 #include "material/lambert_shader.h"
 #include "math/vector.h"
 #include "render/camera.h"
@@ -16,7 +16,7 @@ int main()
 {
     const unsigned int imageWidth = 512;
     const unsigned int imageHeight = 512;
-    const std::string outputPath = "image.png";
+    const std::string outputPath = "image.jpg";
 
     Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 2.0);
     // The sun shines from above, from the left and from behind the camera.
@@ -32,7 +32,7 @@ int main()
 
     Image image = camera.render(scene, imageWidth, imageHeight);
 
-    PngSaver saver;
+    JpegSaver saver(90);
     saver.save(image, outputPath);
 
     std::cout << "Saved " << outputPath << "\n";

@@ -23,7 +23,9 @@ add_library(raytracer_core STATIC
             src/render/camera.cpp
             src/render/trace.cpp
             src/render/image.cpp
-            src/io/png_saver.cpp)
+            src/io/rgb_bytes.cpp
+            src/io/png_saver.cpp
+            src/io/jpeg_saver.cpp)
 target_include_directories(raytracer_core PUBLIC src)
 
 # LodePNG: encodes and saves PNG files. Pinned to a commit because the project has no release tags.
@@ -40,6 +42,17 @@ FetchContent_MakeAvailable(lodepng)
 add_library(lodepng STATIC ${lodepng_SOURCE_DIR}/lodepng.cpp)
 target_include_directories(lodepng SYSTEM PUBLIC ${lodepng_SOURCE_DIR})
 target_link_libraries(raytracer_core PUBLIC lodepng)
+
+# stb_image_write: encodes and saves JPEG files (see ADR 0007). Pinned to a commit because the
+# project has no release tags. stb has no CMakeLists.txt, so FetchContent only downloads it.
+FetchContent_Declare(
+  stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG        6b5799bae8a1fe3792691ef4b72ae26434c3e799
+  SOURCE_SUBDIR  do_not_add_subdirectory
+)
+FetchContent_MakeAvailable(stb)
+target_include_directories(raytracer_core SYSTEM PRIVATE ${stb_SOURCE_DIR})
 
 # Main executable
 add_executable(raytracer src/main.cpp)
@@ -69,6 +82,8 @@ add_executable(tests
                tests/material/test_flat_shader.cpp
                tests/material/test_lambert_shader.cpp
                tests/scene/test_scene.cpp
+               tests/io/test_jpeg_saver.cpp
+               tests/io/test_rgb_bytes.cpp
                tests/render/test_camera.cpp
                tests/render/test_trace.cpp
                tests/render/test_image.cpp)
