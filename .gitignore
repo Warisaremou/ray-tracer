@@ -1,5 +1,5 @@
 build/
-image.png
+output/
 .cache/
 compile_commands.json
 .DS_Store

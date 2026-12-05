@@ -15,8 +15,6 @@ class Camera
   public:
     Camera(const Vector& eye, const Vector& screenCentre, double screenWidth);
 
-    Ray rayThroughCentre() const;
-
     Ray rayThroughPixel(unsigned int column, unsigned int row, unsigned int imageWidth,
                         unsigned int imageHeight) const;
 

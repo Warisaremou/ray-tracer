@@ -6,34 +6,6 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <memory>
-#include <stdexcept>
-
-TEST_CASE("Camera looking along z gives a ray along z", "[camera]")
-{
-    Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 5);
-
-    Ray ray = camera.rayThroughCentre();
-
-    REQUIRE_THAT(ray.origin(), ApproxEquals(Vector(0, 0, -1)));
-    REQUIRE_THAT(ray.direction(), ApproxEquals(Vector(0, 0, 1)));
-}
-
-TEST_CASE("Camera with an offset screen centre gives a ray towards it", "[camera]")
-{
-    Camera camera(Vector(1, 2, -1), Vector(4, 6, -1), 5);
-
-    Ray ray = camera.rayThroughCentre();
-
-    REQUIRE_THAT(ray.origin(), ApproxEquals(Vector(1, 2, -1)));
-    REQUIRE_THAT(ray.direction(), ApproxEquals(Vector(3, 4, 0)));
-}
-
-TEST_CASE("Camera with its eye on the screen centre has no ray to give", "[camera]")
-{
-    Camera camera(Vector(1, 2, 3), Vector(1, 2, 3), 5);
-
-    REQUIRE_THROWS_AS(camera.rayThroughCentre(), std::domain_error);
-}
 
 // Screen is 5 wide, image is 5 columns by 3 rows, so each pixel is 1 by 1 and the screen is 3 high.
 // The eye is 1 in front of the screen centre, so every direction has z = 1.
